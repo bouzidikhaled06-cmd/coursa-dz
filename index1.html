@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coursa DZ</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui;background:#fffbe6}header{background:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}header b{font-size:20px}header b span{color:#f5b800}.btnY{background:#f5b800;border:0;padding:8px 12px;border-radius:8px;font-weight:800;cursor:pointer}.btnB{background:#111;color:#fff;border:0;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer}.langs{padding:8px;display:flex;gap:6px;justify-content:center}.langs button{border:1px solid #f5b800;background:#fff;padding:7px 11px;border-radius:20px;cursor:pointer;font-weight:700}.langs button.active{background:#111;color:#fff}.hero{padding:14px;text-align:center}.hero h1{font-size:38px}.hero h1 span{color:#f5b800;background:#fff3a3;padding:0 8px;border-radius:8px}.wrap{max-width:560px;margin:auto;padding:12px}.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px}.card h2{font-size:18px;margin-bottom:8px}input,select,textarea{width:100%;padding:12px;border:1px solid #eee;border-radius:12px;margin:6px 0;font-size:15px}button.main{width:100%;background:#f5b800;border:0;padding:13px;border-radius:12px;font-weight:800;cursor:pointer}.small{font-size:12px;color:#888;text-align:center;margin-top:8px}.noReg{background:#dcfce7;padding:9px;border-radius:10px;text-align:center;font-weight:700;font-size:13px;margin-bottom:10px}.gpsBtn{background:#16a34a;color:#fff;border:0;padding:13px;border-radius:12px;width:100%;font-weight:800;cursor:pointer;margin:6px 0}.gpsOk{background:#dcfce7;padding:9px;border-radius:10px;text-align:center;font-weight:700;font-size:13px;display:none}.distBadge{background:#f5b800;padding:4px 10px;border-radius:20px;font-weight:800;font-size:12px}.voisinBadge{background:#111;color:#fff;padding:4px 10px;border-radius:20px;font-weight:800;font-size:11px}.userCard{background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;border:1px solid #eee}.wa{background:#25D366;color:#fff;border:0;padding:8px 10px;border-radius:8px;font-weight:700}.call{background:#111;color:#fff;border:0;padding:8px 10px;border-radius:8px}#adminModal{display:none;position:fixed;inset:0;background:#111;z-index:99;overflow:auto;padding:16px}.backBtn{background:#fff;border:0;padding:10px;border-radius:10px;font-weight:700;width:100%;margin-bottom:10px}.closeBtn{background:#ef4444;color:#fff;border:0;padding:10px;border-radius:10px;width:100%;margin-top:10px;font-weight:700}</style></head><body>
+<header><div><b>Coursa <span>DZ</span></b></div><div><button class="btnB" onclick="openAdmin()">👨‍💼 المدير</button> <button class="btnY" onclick="document.getElementById('regBox').scrollIntoView()">إنشاء حساب</button></div></header>
+<div class="langs"><button id="b_ar" class="active" onclick="setLang('ar')">🇩🇿 عربي</button><button id="b_fr" onclick="setLang('fr')">🇫🇷 Francais</button><button id="b_en" onclick="setLang('en')">🇬🇧 English</button><button id="b_ber" onclick="setLang('ber')">♓ Tamazight</button></div>
+<div class="hero"><h1>Coursa <span>DZ</span><br><span id="t_hero">منصة النقل الأولى</span></h1><p id="t_aboutTxt">نربط بينكم وبين أفضل سائقي النقل في الوطن.</p><button class="btnY" onclick="document.getElementById('regBox').scrollIntoView()">🚛 <span id="t_regBtn2">تسجيل ناقل</span></button> <button class="btnB" onclick="document.getElementById('driversBox').scrollIntoView()">📦 <span id="t_reqBtn">اطلب نقل</span></button></div>
+<div class="wrap">
+<div class="card" id="driversBox" style="border:2px solid #f5b800"><h2>🔍 <span id="t_req">طلب نقل - للمسافر</span></h2><div class="noReg" id="t_noReg">✅ الزبون يقدر يشوف الناقلين بلا ما يسجل!</div>
+<label for="customerNeed" style="display:block;font-weight:800;margin:10px 2px 4px">ماذا تريد؟</label>
+<select id="customerNeed" aria-label="ماذا تريد؟" onchange="renderDrivers()">
+<option value="">-- اختر الخدمة المطلوبة --</option>
+<option value="goods">📦 نقل سلعة</option>
+<option value="towing">🛠️ ديباناج</option>
+<option value="taxi">🚕 طاكسي</option>
+<option value="moto">🏍️ موطو</option>
+</select>
+<select id="filterWilaya" onchange="loadTravelerCommunes()"><option value="">-- خير ولايتك --</option><option value="ALL">كل الولايات</option><option>01 - أدرار</option><option>02 - الشلف</option><option>03 - الأغواط</option><option>04 - أم البواقي</option><option>05 - باتنة</option><option>06 - بجاية</option><option>07 - بسكرة</option><option>08 - بشار</option><option>09 - البليدة</option><option>10 - البويرة</option><option>11 - تمنراست</option><option>12 - تبسة</option><option>13 - تلمسان</option><option>14 - تيارت</option><option>15 - تيزي وزو</option><option>16 - الجزائر</option><option>17 - الجلفة</option><option>18 - جيجل</option><option>19 - سطيف</option><option>20 - سعيدة</option><option>21 - سكيكدة</option><option>22 - سيدي بلعباس</option><option>23 - عنابة</option><option>24 - قالمة</option><option>25 - قسنطينة</option><option>26 - المدية</option><option>27 - مستغانم</option><option>28 - المسيلة</option><option>29 - معسكر</option><option>30 - ورقلة</option><option>31 - وهران</option><option>32 - البيض</option><option>33 - إليزي</option><option>34 - برج بوعريريج</option><option>35 - بومرداس</option><option>36 - الطارف</option><option>37 - تندوف</option><option>38 - تيسمسيلت</option><option>39 - الوادي</option><option>40 - خنشلة</option><option>41 - سوق أهراس</option><option>42 - تيبازة</option><option>43 - ميلة</option><option>44 - عين الدفلى</option><option>45 - النعامة</option><option>46 - عين تموشنت</option><option>47 - غرداية</option><option>48 - غليزان</option><option>49 - تيميمون</option><option>50 - برج باجي مختار</option><option>51 - أولاد جلال</option><option>52 - بني عباس</option><option>53 - عين صالح</option><option>54 - عين قزام</option><option>55 - تقرت</option><option>56 - جانت</option><option>57 - المغير</option><option>58 - المنيعة</option></select>
+<select id="travelerCommune"><option value="">-- خير البلدية --</option></select>
+<input id="travelerMapsLink" placeholder="رابط جوجل مابس - (اختياري)">
+<button class="gpsBtn" id="travelerBtn" onclick="findNearest()">📍 شد بلاصتي - كيف الناقل!</button>
+<div id="travelerLoc" class="gpsOk">📍 تم تحديد مكانك!</div>
+<p class="small" id="t_try">اذا كنت في حدود الولاية، الأقرب ليك ممكن يكون من ولاية مجاورة!</p>
+<div id="driversList" style="margin-top:10px"></div></div>
+<div class="card" id="regBox"><h2>📝 <span id="t_reg">تسجيل ناقل / ديباناج - فقط</span></h2><input id="name" placeholder="الاسم الكامل"><input id="phone" placeholder="رقم الهاتف 05 / 06 / 07"><label for="type" style="display:block;font-weight:800;margin:8px 2px 4px">ما الخدمة التي تقدمها؟</label><select id="type" required><option value="">-- اختر الخدمة --</option><option value="goods">📦 نقل سلعة</option><option value="towing">🛠️ ديباناج</option><option value="taxi">🚕 طاكسي</option><option value="moto">🏍️ موطو</option></select>
+<select id="wilaya" onchange="loadCommunes()"><option value="">-- خير الولاية --</option><option>01 - أدرار</option><option>02 - الشلف</option><option>03 - الأغواط</option><option>04 - أم البواقي</option><option>05 - باتنة</option><option>06 - بجاية</option><option>07 - بسكرة</option><option>08 - بشار</option><option>09 - البليدة</option><option>10 - البويرة</option><option>11 - تمنراست</option><option>12 - تبسة</option><option>13 - تلمسان</option><option>14 - تيارت</option><option>15 - تيزي وزو</option><option>16 - الجزائر</option><option>17 - الجلفة</option><option>18 - جيجل</option><option>19 - سطيف</option><option>20 - سعيدة</option><option>21 - سكيكدة</option><option>22 - سيدي بلعباس</option><option>23 - عنابة</option><option>24 - قالمة</option><option>25 - قسنطينة</option><option>26 - المدية</option><option>27 - مستغانم</option><option>28 - المسيلة</option><option>29 - معسكر</option><option>30 - ورقلة</option><option>31 - وهران</option><option>32 - البيض</option><option>33 - إليزي</option><option>34 - برج بوعريريج</option><option>35 - بومرداس</option><option>36 - الطارف</option><option>37 - تندوف</option><option>38 - تيسمسيلت</option><option>39 - الوادي</option><option>40 - خنشلة</option><option>41 - سوق أهراس</option><option>42 - تيبازة</option><option>43 - ميلة</option><option>44 - عين الدفلى</option><option>45 - النعامة</option><option>46 - عين تموشنت</option><option>47 - غرداية</option><option>48 - غليزان</option><option>49 - تيميمون</option><option>50 - برج باجي مختار</option><option>51 - أولاد جلال</option><option>52 - بني عباس</option><option>53 - عين صالح</option><option>54 - عين قزام</option><option>55 - تقرت</option><option>56 - جانت</option><option>57 - المغير</option><option>58 - المنيعة</option></select>
+<select id="commune"><option value="">-- خير البلدية --</option></select><p id="communeMsg" class="small">خير ولايتك، البلديات يطلعولك أوتوماتيك!</p>
+<div style="background:#fff8dc;border:1px solid #f5d76e;border-radius:12px;padding:12px;margin:8px 0"><b>🕒 توقيت العمل</b><select id="workTime"><option value="day">☀️ نهاري (06:00–22:00)</option><option value="24h">🌙 24 ساعة</option></select><b style="display:block;margin:8px 0">📅 أيام العمل (اختر يوماً أو أكثر)</b><div id="workDays" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:14px"><label><input type="checkbox" name="workDay" value="6" checked style="width:auto;margin:0 5px"> السبت</label><label><input type="checkbox" name="workDay" value="0" checked style="width:auto;margin:0 5px"> الأحد</label><label><input type="checkbox" name="workDay" value="1" checked style="width:auto;margin:0 5px"> الإثنين</label><label><input type="checkbox" name="workDay" value="2" checked style="width:auto;margin:0 5px"> الثلاثاء</label><label><input type="checkbox" name="workDay" value="3" checked style="width:auto;margin:0 5px"> الأربعاء</label><label><input type="checkbox" name="workDay" value="4" checked style="width:auto;margin:0 5px"> الخميس</label><label><input type="checkbox" name="workDay" value="5" checked style="width:auto;margin:0 5px"> الجمعة</label></div><p class="small">يمكنك تعديل التوقيت وأيام العمل لاحقاً.</p></div>
+<button class="gpsBtn" onclick="getDriverLocation()">📍 شد بلاصتي من ولايتي ✅</button><div id="driverLoc" class="gpsOk">📍 تم شد بلاصتك!</div>
+<input id="mapsLink" placeholder="رابط جوجل مابس - (اختياري)"><button class="main" onclick="register()">✅ <span id="t_regBtn">تسجيل ناقل</span></button><p class="small" id="msg"></p></div>
+<div class="card" id="carrierManageBox">
+<h2>👤 إدارة حساب الناقل</h2>
+<p class="small">أدخل رقم الهاتف المسجل لفتح حسابك وتعديله أو الانسحاب.</p>
+<input id="managePhone" type="tel" placeholder="رقم الهاتف المسجل">
+<button class="main" type="button" onclick="findMyCarrier()">فتح حسابي</button>
+<p class="small" id="manageMsg"></p>
+<div id="manageForm" style="display:none;margin-top:12px">
+<div id="carrierSubscriptionBox" style="background:#fff8dc;border:1px solid #f5d76e;border-radius:12px;padding:12px;margin:8px 0">
+<b>💳 حالة الاشتراك</b><p id="carrierSubscriptionText" style="margin:7px 0"></p>
+<button id="carrierRenewRequestBtn" class="main" type="button" onclick="requestCarrierRenewal()">💳 طلب تجديد الاشتراك</button>
+<p id="carrierRenewRequestText" class="small"></p>
+</div>
+<input id="editCarrierName" placeholder="الاسم الكامل">
+<input id="editCarrierPhone" placeholder="رقم الهاتف">
+<label for="editCarrierType" style="display:block;margin:8px 0 4px">الخدمة</label><select id="editCarrierType"><option value="goods">📦 نقل سلعة</option><option value="towing">🛠️ ديباناج</option><option value="taxi">🚕 طاكسي</option><option value="moto">🏍️ موطو</option></select>
+<input id="editCarrierWilaya" placeholder="الولاية">
+<input id="editCarrierLoc" placeholder="البلدية / الموقع">
+<label style="display:block;margin:8px 0">🕒 توقيت العمل</label>
+<select id="editWorkTime"><option value="day">☀️ نهاري (06:00–22:00)</option><option value="24h">🌙 24 ساعة</option></select>
+<label style="display:block;margin:8px 0">📅 أيام العمل</label>
+<div id="editWorkDays" style="display:flex;flex-wrap:wrap;gap:8px">
+<label><input type="checkbox" name="editWorkDay" value="0" style="width:auto"> الأحد</label>
+<label><input type="checkbox" name="editWorkDay" value="1" style="width:auto"> الإثنين</label>
+<label><input type="checkbox" name="editWorkDay" value="2" style="width:auto"> الثلاثاء</label>
+<label><input type="checkbox" name="editWorkDay" value="3" style="width:auto"> الأربعاء</label>
+<label><input type="checkbox" name="editWorkDay" value="4" style="width:auto"> الخميس</label>
+<label><input type="checkbox" name="editWorkDay" value="5" style="width:auto"> الجمعة</label>
+<label><input type="checkbox" name="editWorkDay" value="6" style="width:auto"> السبت</label>
+</div>
+<button class="main" type="button" onclick="saveMyCarrier()">💾 حفظ التعديلات</button>
+<button class="closeBtn" type="button" onclick="withdrawMyCarrier()">🚪 الانسحاب وحذف الحساب</button>
+</div>
+</div>
+<div class="card"><h2>💬 <span id="t_msg">راسل المدير</span></h2><input id="mName" placeholder="اسمك"><input id="mPhone" placeholder="رقم هاتفك"><textarea id="mText" placeholder="اكتب رسالتك هنا..."></textarea><button class="main" style="background:#111;color:#fff" onclick="sendMsg()">📩 <span id="t_send">ابعث الرسالة للمدير</span></button><p class="small" id="msgMsg"></p></div>
+</div>
+<div id="adminModal"><button class="backBtn" onclick="closeAdmin()">← رجوع للرئيسية</button><div style="background:#fff;border-radius:16px;padding:16px;text-align:center"><h2>👨‍💼 لوحة المدير</h2><div id="loginArea"><input id="adminPass" type="password" placeholder="كلمة سر المدير"><button class="main" onclick="loginAdmin()">دخول</button></div></div><div id="dashboard" style="display:none"><div style="background:#fff;border-radius:14px;padding:12px;margin:12px 0"><h3>📩 الرسائل - <span id="msgCount">0</span></h3><div id="adminMsgList"></div></div><div id="allUsers"></div><button class="closeBtn" onclick="closeAdmin()">✖ إغلاق</button></div></div>
+<script>
+var users=[];var msgs=[];var driverLat=null;var driverLng=null;var travelerLat=null;var travelerLng=null;var driverLocText="";var travelerWilaya="";
+var wilayaCoords={"01":[27.87,-0.29],"02":[36.16,1.33],"03":[33.8,2.88],"04":[35.87,7.11],"05":[35.55,6.17],"06":[36.75,5.06],"07":[34.85,5.72],"08":[31.61,-2.21],"09":[36.47,2.82],"10":[36.38,3.9],"11":[22.78,5.52],"12":[35.4,8.12],"13":[34.87,-1.31],"14":[35.36,1.32],"15":[36.71,4.04],"16":[36.75,3.05],"17":[34.67,3.25],"18":[36.81,5.76],"19":[36.18,5.41],"20":[34.93,0.15],"21":[36.87,6.91],"22":[35.2,-0.64],"23":[36.9,7.76],"24":[36.46,7.43],"25":[36.36,6.6],"26":[36.26,2.75],"27":[35.93,0.09],"28":[35.7,4.54],"29":[35.39,0.14],"30":[31.95,5.33],"31":[35.69,-0.64],"32":[33.68,1.02],"33":[26.48,8.47],"34":[36.07,4.76],"35":[36.77,3.48],"36":[36.77,8.31],"37":[27.67,-8.13],"38":[35.6,1.81],"39":[33.36,6.86],"40":[35.43,7.14],"41":[36.28,7.95],"42":[36.58,2.22],"43":[36.45,6.26],"44":[36.06,2.22],"45":[33.26,-0.31],"46":[35.6,-1.31],"47":[32.48,3.67],"48":[35.73,0.55],"49":[29.25,0.23],"50":[23.65,-0.02],"51":[34.43,4.5],"52":[31.22,-2.23],"53":[28.87,1.65],"54":[28.87,9.55],"55":[33.11,6.06],"56":[24.55,9.48],"57":[33.61,5.92],"58":[30.57,2.87]};
+var COMMUNES={"01":["أدرار","تمنطيط","رقان"],"02":["الشلف","تنس","وادي الفضة"],"03":["الأغواط","أفلو"],"04":["أم البواقي","عين البيضاء"],"05":["باتنة","مروانة","بريكة"],"06":["بجاية","أميزور","صدوق","خراطة","سيدي عيش","أقبو","تازمالت"],"07":["بسكرة","طولقة"],"08":["بشار","بني ونيف"],"09":["البليدة","بوفاريك"],"10":["البويرة","سور الغزلان"],"11":["تمنراست"],"12":["تبسة","بئر العاتر"],"13":["تلمسان","مغنية"],"14":["تيارت","فرندة"],"15":["تيزي وزو","أزفون"],"16":["الجزائر الوسطى","باب الوادي","الحراش","باب الزوار","درارية","حسين داي","برج الكيفان"],"17":["الجلفة","حاسي بحبح"],"18":["جيجل","الطاهير"],"19":["سطيف","العلمة","بوقاعة","عين ولمان","عين أرنات","الحامة","عموشة"],"20":["سعيدة"],"21":["سكيكدة","القل"],"22":["سيدي بلعباس"],"23":["عنابة","البوني"],"24":["قالمة"],"25":["قسنطينة","الخروب","عين سمارة"],"26":["المدية"],"27":["مستغانم"],"28":["المسيلة","بوسعادة"],"29":["معسكر"],"30":["ورقلة"],"31":["وهران","بئر الجير","عين الترك","السانية"],"32":["البيض"],"33":["إليزي"],"34":["برج بوعريريج","رأس الوادي","الحمادية"],"35":["بومرداس","دلس"],"36":["الطارف"],"37":["تندوف"],"38":["تيسمسيلت"],"39":["الوادي"],"40":["خنشلة"],"41":["سوق أهراس"],"42":["تيبازة","شرشال"],"43":["ميلة","شلغوم العيد"],"44":["عين الدفلى"],"45":["النعامة"],"46":["عين تموشنت"],"47":["غرداية"],"48":["غليزان"],"49":["تيميمون"],"50":["برج باجي مختار"],"51":["أولاد جلال"],"52":["بني عباس"],"53":["عين صالح"],"54":["عين قزام"],"55":["تقرت"],"56":["جانت"],"57":["المغير"],"58":["المنيعة"]};
+function fillCommunes(w,selId,msgId){var sel=document.getElementById(selId);if(!sel)return;sel.innerHTML="";var f=document.createElement("option");f.value="";f.text="-- خير البلدية --";sel.appendChild(f);if(!w||w=="ALL")return;var code=w.split(" - ")[0];var list=COMMUNES[code]||["مركز الولاية"];for(var i=0;i<list.length;i++){var o=document.createElement("option");o.value=list[i];o.text=list[i];sel.appendChild(o);}if(msgId){var m=document.getElementById(msgId);if(m)m.innerText="✅ بلديات "+w+" تحملو!";}}
+function loadCommunes(){fillCommunes(document.getElementById("wilaya").value,"commune","communeMsg");}
+function loadTravelerCommunes(){fillCommunes(document.getElementById("filterWilaya").value,"travelerCommune",null);}
+function setText(id,txt){var e=document.getElementById(id);if(e)e.innerText=txt;}
+function setLang(l){
+if(l=="ar"){setText("t_hero","منصة النقل الأولى");setText("t_aboutTxt","نربط بينكم وبين أفضل سائقي النقل في الوطن.");setText("t_req","طلب نقل - للمسافر");setText("t_noReg","✅ الزبون يقدر يشوف الناقلين بلا ما يسجل!");setText("t_try","اذا كنت في حدود الولاية، الأقرب ليك ممكن يكون من ولاية مجاورة!");setText("t_reg","تسجيل ناقل / ديباناج - فقط");setText("t_regBtn","تسجيل ناقل");setText("t_regBtn2","تسجيل ناقل");setText("t_msg","راسل المدير");setText("t_send","ابعث الرسالة للمدير");setText("t_reqBtn","اطلب نقل");setText("travelerBtn","📍 شد بلاصتي - كيف الناقل!");}
+if(l=="fr"){setText("t_hero","Premiere plateforme de transport");setText("t_aboutTxt","Nous vous relions aux meilleurs chauffeurs.");setText("t_req","Demande de transport - Voyageur");setText("t_noReg","Le voyageur peut voir les transporteurs sans inscription !");setText("t_try","Si tu es a la limite, le plus proche peut etre dune wilaya voisine!");setText("t_reg","Inscription transporteur / depannage");setText("t_regBtn","Inscription transporteur");setText("t_regBtn2","Inscription transporteur");setText("t_msg","Contacter le gerant");setText("t_send","Envoyer au gerant");setText("t_reqBtn","Demander transport");setText("travelerBtn","📍 Prends ma position - comme le transporteur!");}
+if(l=="en"){setText("t_hero","First transport platform");setText("t_aboutTxt","We connect you with the best drivers.");setText("t_req","Transport request - Traveler");setText("t_noReg","Traveler can see drivers without registration!");setText("t_try","If you are at the border, the closest may be from a neighbouring wilaya!");setText("t_reg","Driver / Breakdown registration");setText("t_regBtn","Register driver");setText("t_regBtn2","Register driver");setText("t_msg","Message the manager");setText("t_send","Send to manager");setText("t_reqBtn","Request transport");setText("travelerBtn","📍 Get my location - like driver!");}
+if(l=="ber"){setText("t_hero","Taneqdit tamezwarut n usiwed");setText("t_aboutTxt","Nessdukayen-ked d imsdukal n usiwed.");setText("t_req","Suter asiwed - Amsebrid");setText("t_noReg","Amsebrid yezmer ad ywali imsdukal bla ajerred!");setText("t_try","Ma tellid deg talast, ameqreb yezmer ad yili seg twilayt tamegzut!");setText("t_reg","Ajerred amsdu / depannage");setText("t_regBtn","Ajerred amsdu");setText("t_regBtn2","Ajerred amsdu");setText("t_msg","Azen i umdebber");setText("t_send","Azen i umdebber");setText("t_reqBtn","Suter asiwed");setText("travelerBtn","📍 Ttef adeg-iw - am umsdu!");}
+var ids=["b_ar","b_fr","b_en","b_ber"];for(var k=0;k<ids.length;k++){var bb=document.getElementById(ids[k]);if(bb)bb.classList.remove("active");}
+var cur=document.getElementById("b_"+l);if(cur)cur.classList.add("active");
+document.documentElement.dir=(l=="ar"||l=="ber")?"rtl":"ltr";
+}
+  function calcDist(a,b,c,d){var R=6371;var dLa=(c-a)*Math.PI/180;var dLo=(d-b)*Math.PI/180;var x=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+function parseMapsLink(t){if(!t)return null;var m=t.match(/(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/);if(m){var la=parseFloat(m[1]);var lo=parseFloat(m[2]);if(la>=18&&la<=38&&lo>=-10&&lo<=13)return [la,lo];}var m2=t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);if(m2)return [parseFloat(m2[1]),parseFloat(m2[2])];return null;}
+function save(){try{localStorage.setItem("coursa_users",JSON.stringify(users));localStorage.setItem("coursa_msgs",JSON.stringify(msgs));}catch(e){}}
+try{users=JSON.parse(localStorage.getItem("coursa_users")||"[]");}catch(e){users=[];}
+try{msgs=JSON.parse(localStorage.getItem("coursa_msgs")||"[]");}catch(e){msgs=[];}
+// نظام الاشتراك: 30 يوماً مجاناً ثم تجديد يدوي من لوحة المدير
+var CARRIER_TRIAL_DAYS=30, CARRIER_SUB_DAYS=30;
+function carrierSubscriptionActive(u){
+  if(!u.registeredAt){u.registeredAt=Date.now();save();}
+  var end=Number(u.paidUntil)||0;
+  return Date.now() < (end>Date.now()?end:Number(u.registeredAt)+CARRIER_TRIAL_DAYS*86400000);
+}
+function carrierSubscriptionLabel(u){
+  if(Number(u.paidUntil)>Date.now()) return "مدفوع حتى "+new Date(Number(u.paidUntil)).toLocaleDateString("ar-DZ");
+  var end=Number(u.registeredAt||Date.now())+CARRIER_TRIAL_DAYS*86400000;
+  return Date.now()<end ? "مجاني حتى "+new Date(end).toLocaleDateString("ar-DZ") : "منتهي - يحتاج تجديد";
+}
+users.forEach(function(u){
+  if(!u.registeredAt)u.registeredAt=Date.now();
+  if(u.type==="ديباناج")u.type="towing";
+  else if(u.type==="سائق")u.type="goods";
+});
+save();
+function carrierServiceLabel(type){
+  return ({goods:"📦 نقل سلعة",towing:"🛠️ ديباناج",taxi:"🚕 طاكسي",moto:"🏍️ موطو"}[type]||"خدمة غير محددة");
+}
+
+function getDriverLocation(){var w=document.getElementById("wilaya").value;if(!w){document.getElementById("msg").innerText="خير ولايتك أولا!";return;}var p=parseMapsLink(document.getElementById("mapsLink").value.trim());var com=document.getElementById("commune").value;driverLocText=w+(com?" - "+com:"");if(p){driverLat=p[0];driverLng=p[1];driverLocText+=" - من جوجل مابس ✅";}else{var code=w.split(" - ")[0];var fb=wilayaCoords[code]||[36.18,5.41];driverLat=fb[0];driverLng=fb[1];driverLocText+=" - من الولاية ✅";}var el=document.getElementById("driverLoc");el.style.display="block";el.innerText="✅ تم! "+driverLocText;document.getElementById("msg").innerText="✅ تم شد بلاصتك! "+driverLocText;}
+function findNearest(){var f=document.getElementById("filterWilaya").value;travelerWilaya=f;if(!f){alert("خير ولايتك أولا!");return;}var p=parseMapsLink(document.getElementById("travelerMapsLink").value.trim());if(p){travelerLat=p[0];travelerLng=p[1];var el=document.getElementById("travelerLoc");el.style.display="block";el.innerText="✅ تم! بلاصتك من جوجل مابس!";document.getElementById("filterWilaya").value="ALL";renderDrivers();return;}if(f&&f!="ALL"){var code=f.split(" - ")[0];var com=document.getElementById("travelerCommune").value;if(code&&wilayaCoords[code]){travelerLat=wilayaCoords[code][0];travelerLng=wilayaCoords[code][1];var el2=document.getElementById("travelerLoc");el2.style.display="block";el2.innerText="✅ تم! بلاصتك: "+f+(com?" - "+com:"");document.getElementById("filterWilaya").value="ALL";renderDrivers();return;}}document.getElementById("filterWilaya").value="ALL";renderDrivers();}
+function isDriverAvailable(u){if(!u.workDays||!Array.isArray(u.workDays)||!u.workDays.length)return true;var now=new Date();if(u.workDays.indexOf(now.getDay())===-1)return false;if(u.workTime==="24h")return true;var h=now.getHours();return h>=6&&h<22;}
+function renderDrivers(){var f=document.getElementById("filterWilaya").value;if(!f){document.getElementById("driversList").innerHTML="<p class='small'>🔒 خير ولايتك الفوق</p>";return;}var useAll=(f=="ALL"||travelerLat!=null);var d=[];for(var i=0;i<users.length;i++){var u=users[i];if(u.active===false||!carrierSubscriptionActive(u))continue;var wanted=document.getElementById("customerNeed").value;if(!wanted||u.type!==wanted)continue;if(!isDriverAvailable(u))continue;if(!useAll&&u.wilaya!=f)continue;var dist=null;if(travelerLat!=null&&u.lat!=null&&u.lng!=null)dist=calcDist(travelerLat,travelerLng,u.lat,u.lng);d.push({u:u,dist:dist});}d.sort(function(a,b){if(a.dist==null)return 1;if(b.dist==null)return -1;return a.dist-b.dist;});var h="";if(d.length==0)h="<p class='small'>ماكاش ناقل</p>";for(var j=0;j<d.length;j++){var uu=d[j].u;var dist=d[j].dist;var distTxt="";if(dist!=null){var mins=Math.round(dist/40*60);var isV=(travelerWilaya&&travelerWilaya!="ALL"&&uu.wilaya!=travelerWilaya);var vT=isV?"<br><span class='voisinBadge'>🏠 ولاية مجاورة - "+uu.wilaya+"</span>":"<br><span class='voisinBadge' style='background:#16a34a'>✅ نفس الولاية - "+uu.wilaya+"</span>";if(dist<1)distTxt="<br><span class='distBadge'>📍 "+(dist*1000).toFixed(0)+" متر منك ✅</span>"+vT;else distTxt="<br><span class='distBadge'>📍 "+dist.toFixed(1)+" كم منك - حوالي "+mins+" دقيقة</span>"+vT;}h+="<div class='userCard'><div><b>"+uu.name+" - "+carrierServiceLabel(uu.type)+"</b><br><small>"+uu.wilaya+"<br>"+uu.phone+"</small>"+(uu.loc?"<br><small>📍 "+uu.loc+"</small>":"")+"<br><small>🕒 "+(uu.workTime==="24h"?"24 ساعة":"نهاري 06:00–22:00")+" | 📅 "+((uu.workDays||[]).map(function(x){return ["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"][x];}).join("، ")||"التوقيت غير محدد")+"</small>"+distTxt+"</div><div><button class='call' onclick=\"callCarrier('"+uu.phone+"')\">📞</button> <button class='wa' onclick=\"window.open('https://wa.me/213"+uu.phone.slice(1)+"')\">واتساب</button></div></div>";}document.getElementById("driversList").innerHTML=h;}
+renderDrivers();
+function register(){var n=document.getElementById("name").value.trim();var p=document.getElementById("phone").value.trim();var w=document.getElementById("wilaya").value;var workDays=Array.from(document.querySelectorAll("input[name=workDay]:checked")).map(function(x){return Number(x.value);});var workTime=document.getElementById("workTime").value;var service=document.getElementById("type").value;if(!service){document.getElementById("msg").innerText="اختر الخدمة التي تقدمها أولاً!";return;}if(!n||!p||!w){document.getElementById("msg").innerText="عمر الكل!";return;}if(workDays.length===0){document.getElementById("msg").innerText="اختر يوم عمل واحداً على الأقل!";return;}if(driverLat==null){var code=w.split(" - ")[0];var fb=wilayaCoords[code]||[36.18,5.41];driverLat=fb[0];driverLng=fb[1];driverLocText=w+" - "+(document.getElementById("commune").value||"");}users.push({name:n,phone:p,type:service,wilaya:w,lat:driverLat,lng:driverLng,loc:driverLocText,workTime:workTime,workDays:workDays,registeredAt:Date.now(),paidUntil:0});save();document.getElementById("msg").innerText="✅ تم التسجيل! بلاصتك: "+driverLocText;driverLat=null;driverLng=null;driverLocText="";document.getElementById("driverLoc").style.display="none";renderDrivers();}
+function sendMsg(){var n=document.getElementById("mName").value.trim();var p=document.getElementById("mPhone").value.trim();var t=document.getElementById("mText").value.trim();if(!n||!p||!t){document.getElementById("msgMsg").innerText="عمر الكل!";return;}msgs.unshift({name:n,phone:p,text:t});save();document.getElementById("msgMsg").innerText="تم الارسال!";document.getElementById("mName").value="";document.getElementById("mPhone").value="";document.getElementById("mText").value="";}
+function openAdmin(){document.getElementById("adminModal").style.display="block";}
+function closeAdmin(){document.getElementById("adminModal").style.display="none";}
+function loginAdmin(){if(document.getElementById("adminPass").value=="123005470@"){document.getElementById("loginArea").style.display="none";document.getElementById("dashboard").style.display="block";var h="";for(var i=0;i<users.length;i++){var u=users[i];h+="<div class='userCard'><div><b>"+u.name+"</b><br><small>"+u.type+" - "+u.wilaya+"<br>"+u.phone+"</small></div></div>";}document.getElementById("allUsers").innerHTML=h||"<p>ماكاش</p>";var mh="";for(var j=0;j<msgs.length;j++){mh+="<div style='background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:6px'><b>"+msgs[j].name+" - "+msgs[j].phone+"</b><p>"+msgs[j].text+"</p></div>";}document.getElementById("adminMsgList").innerHTML=mh||"<p>ماكاش رسائل</p>";document.getElementById("msgCount").innerText=msgs.length;}else{alert("كلمة السر غالطة!");}}
+COMMUNES["01"]=["أدرار","تمنطيط","زاوية كنتة","رقان","أولف","أوقروت","تيميمون","تسابيت","بودة","فنوغيل","إن زغمير","أقبلي","أولاد أحمد تيمي","المطارفة","شروين","طلمين","أولاد عيسى"];
+COMMUNES["02"]=["الشلف","تنس","وادي الفضة","بوقادير","الكريمية","أولاد فارس","بني حواء","أبو الحسن","تاجنة","المرسى","سيدي عبد الرحمان","سيدي عكاشة","وادي قوسين","بني راشد","الهرانفة","الصبحة","أولاد بن عبد القادر","الظهرة","أم الذروع","بريرة","وادي سلي","الزبوجة","سنجاس","تلعصة","بوزغاية"];
+COMMUNES["03"]=["الأغواط","أفلو","قصر الحيران","حاسي الرمل","حاسي الدلاعة","الغيشة","سبقاق","تاجموت","وادي مرة","وادي مزي","عين ماضي","بريدة","تاويالة","الحاج المشري","سيدي مخلوف","عين سيدي علي","البيضاء","قلتة سيدي سعد","حاسي العش","عين الإبل"];
+COMMUNES["04"]=["أم البواقي","عين البيضاء","عين مليلة","سوق نعمان","عين ببوش","عين الزيتون","عين فكرون","عين كرشة","بحير الشرقي","بريش","بئر الشهداء","الضلعة","الحرملية","الجازية","المالحة","مسكيانة","عين الديس","فكيرينة","سيقوس","الرحية","أولاد قاسم","أولاد حملة","أولاد زواي","البلالة","عين زيتون"];
+COMMUNES["05"]=["باتنة","تازولت","مروانة","بريكة","سريانة","عين التوتة","نقاوس","رأس العيون","عين جاسر","بوزينة","شمرة","أريس","تكوت","منعة","إشمول","فسديس","وادي الماء","وادي الشعبة","حاسي العيون","الجزار","سقانة","أولاد عمار","المعذر","بيطام","أولاد سلام","تيمقاد","أولاد سي سليمان","لمسان","تالخمت","القصبات","أولاد فاضل","بومية","إينوغيسن","ثنية العابد","وادي الطاقة","حيدوسة","كيمل","عيون العصافير","زانة البيضاء","مادنة","عزيل عبد القادر","أولاد عوف","الرحبات","تغرغار","جرمة","لازرو","بولهيلات","شعبة أولاد رشاش","عين ياقوت","غسيرة","كيمال","تازولت"];
+COMMUNES["06"]=["بجاية","أميزور","صدوق","خراطة","سيدي عيش","أقبو","تازمالت","شميني","درقينة","أوزلاقن","بني معوش","سوق الاثنين","أيت رزين","أيت سماعيل","أكفادو","أمالو","أدكار","أوقاس","بني جليل","بني كسيلة","بوجليل","بوليمات","بني مليكش","فيرا","إغيل علي","ملبو","مسيسنة","سيدي عياد","سوق اوفلا","طيبان","تاسكريوت","تالة حمزة","تامريجت","تاوريرت اغيل","تيشي","توجة","وادي غير","أيت ارزين","أيت منقلات","بني ورثيلان","خراطة","سيدي عيش","برج ميرة","أيت تيزي","أيت أرزين","سمعون","بوخليفة","تالة حمزة","أميزور","وادي غير"];
+COMMUNES["07"]=["بسكرة","طولقة","سيدي عقبة","أورلال","القنطرة","الحاجب","ليشانة","بوشقرون","ليوة","أوماش","جمورة","برانيس","الفيض","زريبة الوادي","المزيرعة","خنقة سيدي ناجي","سيدي عقبة","أولاد جلال","سيدي خالد","الدوسن","الشعيبة","برج بن عزوز","فوغالة","الحوش","عين الناقة","عين زعطوط","مزيرعة","أولاد رحمة","مليلي","الوطاية","خنقة","الفيض","زريبة","القنطرة","طولقة"];
+COMMUNES["08"]=["بشار","بني ونيف","العبادلة","القنادسة","تاغيت","بوكايس","لحمر","موغل","عرق فراج","تبلبالة","بني عباس","تامترت","إقلي","بني يخلف","الواتة","زاوية الدباغ","أولاد خضير","كرزاز","تيمودي","المريجة","القصابي"];
+COMMUNES["09"]=["البليدة","أولاد يعيش","موزاية","بوفاريك","أولاد سلامة","بني مراد","بني تامو","الشفة","عين الرمانة","وادي جر","وادي العلايق","بن خليل","بوعرفة","بوعينان","الشعبية","حمام ملوان","الصومعة","مفتاح","أولاد سيدي إبراهيم","قرواو","الشبلي","سيدي موسى","بوقرة","أولاد شبل","عين عائشة"];
+COMMUNES["10"]=["البويرة","سور الغزلان","الأخضرية","مشدالة","عين بسام","بئر غبالو","قادرية","عين العلوي","عين الحجر","عين الترك","أهل القصر","أولاد راشد","الهاشمية","حيزر","معالة","سوق الخميس","شرفة","تاغزوت","الدشمية","الأسنام","أمشدالة","روراوة","الحجرة الزرقاء","سيدي خليفة","العجيبة","الخبوزية","زبربر","المقراني","تاقديت","أغبالو","عين لحجر","بشلول","رأس العيون"];
+COMMUNES["11"]=["تمنراست","عين قزام","تاظروك","عين أمقل","أبالسة","إدلس","تازروك","تين زاواتين","عين غار","سيلت","تيماوين"];
+COMMUNES["12"]=["تبسة","بئر العاتر","الشريعة","الونزة","نقرين","الكويف","الحمامات","بئر مقدم","العوينات","فركان","قريقر","المزرعة","مرسط","بكارية","بولحاف الدير","أم علي","الحويجبات","سطح قنتيس","العقلة","الماء الأبيض","ثليجان","الشريعة","بئر الذهب","عين الزرقاء","الحمامات","نقرين"];
+COMMUNES["13"]=["تلمسان","ندرومة","مغنية","شتوان","الرمشي","عين تالوت","بني سنوس","الغزوات","باب العسة","مرسى بن مهيدي","ندرومة","فلاوسن","عين فتاح","عين الكبيرة","عين يوسف","بني بوسعيد","الحناية","سيدي الجيلالي","بني مستار","سبدو","شتوان","أمسمير","عين النحالة","عين مران","بني وارسوس","بني سمييل","بني بهدل","السواحلية","تيرني بني هديل","بني سنوس","سيدي العبدلي","أولاد ميمون","عين تالوت","الفحول","الرمشي"];
+COMMUNES["14"]=["تيارت","فرندة","السوقر","مهدية","عين الذهب","قصر الشلالة","تخمارت","رحوية","مشرع الصفا","السبعين","عين دزاريت","الناظورة","وادي ليلي","توسنينة","جيلالي بن عمار","سيدي الحسني","مدروسة","سيدي عبد الرحمان","عين بوشقيف","عين كرمس","مغيلة","سيدي بختي","الرميلة","الرشايقة","زمالة الأمير عبد القادر","عين الحديد","فرندة","حمادية","سوقر","مهدية","تيارت"];
+  COMMUNES["16"]=["الجزائر الوسطى","باب الوادي","الحراش","باب الزوار","درارية","حسين داي","برج الكيفان","المرادية","سيدي امحمد","القصبة","وادي قريش","بئر مراد رايس","بئر خادم","حيدرة","بوزريعة","الأبيار","بن عكنون","دالي إبراهيم","الشراقة","بئر توتة","أولاد شبل","تسالة المرجة","الرحمانية","سيدي موسى","برج البحري","عين البنيان","الدار البيضاء","المحمدية","القبة"];
+COMMUNES["15"]=["تيزي وزو","أزفون","ذراع الميزان","تيقزيرت","واضية","عزازقة","ذراع بن خدة","تيزي راشد","تيزي غنيف","بوقير","أيت يحي موسى","أيت عيسى ميمون","أيت أغوان","أيت بومهدي","أيت بوعو","أيت شافع","أيت يحي","أيت زكي","أيت تودرت","أيت واسيف","أيت خليلي","أيت محمود","أيت عيسى","أيت لعزيز","أيت زمنزر","أيت دوالة","أيت بوبكر","أيت أومالو","أيت كرشة","أيت بوادو","أيت يحي موسى","أيت عبد المومن","أيت عيسى ميمون","أيت رزين","أيت يحي","أيت عيسى","أيت سيدي","أيت عمر","أيت بومهدي"];COMMUNES["16"]=["الجزائر الوسطى","باب الوادي","الحراش","باب الزوار","درارية","حسين داي","برج الكيفان","المرادية","سيدي امحمد","القصبة","وادي قريش","بئر مراد رايس","بئر خادم","حيدرة","بوزريعة","الأبيار","بن عكنون","دالي إبراهيم","الشراقة","بئر توتة","أولاد شبل","تسالة المرجة","الرحمانية","بئر توتة","سيدي موسى","برج البحري","عين البنيان","عين بنيان","الدار البيضاء","برج الكيفان","المحمدية","باب الزوار","الحراش","حسين داي","القبة","بئر مراد رايس","سيدي امحمد","الجزائر الوسطى"];
+COMMUNES["17"]=["الجلفة","حاسي بحبح","عين وسارة","مسعد","دار الشيوخ","الشارف","فيض البطمة","حد الصحاري","سيدي لعجال","عين معبد","حاسي العش","زعفران","القديد","سيدي بايزيد","بيرين","عين الشهداء","عين فقه","عين الإبل","قطارة","دلدول","سيدي بوزيد","الخميس","حاسي فدول","حاسي بحبح","عين وسارة"];
+COMMUNES["18"]=["جيجل","الطاهير","الميلية","الشقفة","سيدي معروف","جيملة","العوانة","زيامة منصورية","تاكسنة","سيدي عبد العزيز","القنار","العنصر","أولاد رابح","أولاد يحي خدروش","بودريعة بني ياجيس","غبالة","خيري واد عجول","بني ياجيس","جيملة","سلمى بن زيادة","بوراوي بلهادف","الجمعة بني حبيبي","برج الطهر","أولاد عسكر","السطارة","الميلية","الطاهير"];
+COMMUNES["19"]=["سطيف","العلمة","عين ولمان","عين أرنات","عين الكبيرة","عين عباسة","عين لقراج","عين الروى","عين السبت","عموشة","بابور","بازر سكرة","بيضاء برج","بلاعة","بني عزيز","بني شبانة","بني فودة","بني موحلي","بني ورتيلان","بئر العرش","بئر حدادة","بوعنداس","بوقاعة","بوسلام","بوطالب","دهامشة","جميلة","ذراع قبيلة","الولجة","الوريسية","قلال","قنزات","قجال","الحامة","حمام قرقور","حمام السخنة","حربيل","قصر الأبطال","معاوية","ماوكلان","مزلوق","وادي البارد","أولاد عدوان","أولاد صابر","أولاد سي أحمد","أولاد تبان","رأسفة","صالح باي","سرج الغول","تاشودة","تالة إيفاسن","تاية","تيزي نبشار","تيزي"];
+COMMUNES["20"]=["سعيدة","عين الحجر","يوب","سيدي بوبكر","عين السخونة","مولاي العربي","ذوي ثابت","عين سلطان","سيدي عمر","أولاد خالد","أولاد براهيم","عين الحجل","الحساسنة","سيدي بوبكر","سعيدة","عين الحجر"];
+COMMUNES["21"]=["سكيكدة","القل","عزابة","الحروش","تمالوس","رمضان جمال","أولاد عطية","بن عزوز","الحدائق","عين قشرة","عين زويت","بني ولبان","بني بشير","أم الطوب","عين بوزيان","الكركرة","سيدي مزغيش","بني زيد","أولاد أحبابة","بكوش لخضر","المرسى","قنواع","الزيتونة","وادي الزهور","عين شرشار","فلفلة","حمادي كرومة","سكيكدة"];
+COMMUNES["22"]=["سيدي بلعباس","سفيزف","بن باديس","مصطفى بن براهيم","تلاغ","رأس الماء","عين البرد","سيدي لحسن","سيدي علي بن يوب","الضاية","عين تندامين","مزاورو","تسالة","سيدي خالد","بوجبهة البرج","سيدي علي بوسيدي","سيدي يعقوب","أولاد علي","عين قادة","الحصيبة","السهالة الثورة","سيدي حمادوش","مرحوم","بئر الحمام","سيدي شعيب","عين أدن","تنيرة","سيدي بلعباس"];
+COMMUNES["23"]=["عنابة","البوني","الحجار","سيدي عمار","البوني","شطايبي","سرايدي","شرفة","عين الباردة","وادي العنب","تريعات","العلمة","الشرفة","الحجار","عنابة"];
+COMMUNES["24"]=["قالمة","بوشقوف","هيليوبوليس","وادي زناتي","عين حساينية","عين العربي","عين مخلوف","عين بن بيضاء","عين رقادة","عين صندل","بومهرة أحمد","بلخير","بوعاتي محمود","بوشقوف","حمام دباغ","حمام النبائل","مجاز الصفاء","وادي فراغة","رأس العقبة","سلاوة عنونة","تاملوكة","عين بن بيضاء","قالمة"];
+COMMUNES["25"]=["قسنطينة","الخروب","عين سمارة","حامة بوزيان","ديدوش مراد","عين عبيد","زيغود يوسف","ابن باديس","ابن زياد","أولاد رحمون","مسعود بوجريو","بني حميدان","الحامة","الخروب","قسنطينة"];
+COMMUNES["26"]=["المدية","قصر البخاري","برج الأمير خالد","عين بوسيف","البرواقية","سيدي نعمان","بني سليمان","تابلاط","عزيز","العمارية","أولاد عنتر","أولاد بوعشرة","أولاد هلال","عين بوسيف","عزيز","الشهبونية","سغوان","عين القصير","بوعزيز","الزبيرية","الحمدانية","سيدي دامد","عين بوسيف","المدية"];
+COMMUNES["27"]=["مستغانم","عين تادلس","بوقيرات","سيدي علي","حاسي ماماش","خير الدين","عين النويصي","مزغران","صيادة","فرناكة","عين بودينار","وادي الخير","السوافلية","عين سيدي شريف","منصورة","ماسرة","عشعاشة","سيدي لخضر","بن عبد المالك رمضان","أولاد بوعزيز","أولاد مع الله","مستغانم"];
+COMMUNES["28"]=["المسيلة","بوسعادة","سيدي عيسى","مقرة","عين الحجل","برهوم","أولاد دراج","سيدي عامر","بن سرور","محمد بوضياف","عين الملح","جبل مساعد","سيدي هجرس","عين الريش","أولاد منصور","سيدي عيسى","المسيلة","بوسعادة","الهامل","أولاد سيدي إبراهيم","مقرة","شلال","خبانة","المعاريف","أولاد ماضي","أولاد عدي لقبالة","أولاد سيدي إبراهيم","سيدي عيسى","مقرة"];
+COMMUNES["29"]=["معسكر","سيق","المحمدية","وادي تاغية","غريس","تيغنيف","بوهني","عين فكان","عين فارس","عقاز","البرج","عين فراح","مقطع دوز","رأس العين عميروش","عوف","سيدي قادة","سيدي عبد الجبار","زلامطة","سيدي بوسعيد","القرط","عين فكان","معسكر"];
+COMMUNES["30"]=["ورقلة","تقرت","حاسي مسعود","الرويسات","سيدي خويلد","عين البيضاء","النقوسة","الحجيرة","الطيبات","المقارين","العالية","حاسي بن عبد الله","ورقلة","تقرت"];
+  COMMUNES["31"]=["وهران","بئر الجير","عين الترك","السانية","وادي تليلات","قديل","بوتليليس","عين الكرمة","طافراوي","بئر الجير","العنصر","الكرمة","مسرغين","بوسفر","عين البية","حاسي بونيف","حاسي مفسوخ","بن فريحة","عين الترك","وهران"];
+COMMUNES["32"]=["البيض","بوقطب","بوعلام","الأبيض سيدي الشيخ","بريزينة","الرقاصة","سيدي سليمان","عين العراك","شلالة","الكراكدة","سيدي اعمر","الخيثر","توسمولين","سيدي طيفور","بوسمغون","عين بن خليل","المحرة","الكاف الأحمر","ستيتن","بوقطب","البيض"];
+COMMUNES["33"]=["إليزي","إن أمناس","جانت","برج عمر إدريس","دبداب","إليزي"];
+COMMUNES["34"]=["برج بوعريريج","رأس الوادي","الحمادية","بئر قاصد علي","برج الغدير","برج زمورة","المنصورة","المهير","القصور","خليل","عين تسرة","تقلعيت","بليمور","عين تاغروت","مجانة","الحمادية","برج بوعريريج"];
+COMMUNES["35"]=["بومرداس","دلس","برج منايل","الثنية","خميس الخشنة","بغلية","الناصرية","بودواو","أولاد هداج","بودواو البحري","زموري","سيدي داود","أولاد عيسى","بني عمران","شعبة العامر","يسر","تاورقة","أولاد موسى","سي مصطفى","بومرداس"];
+COMMUNES["36"]=["الطارف","القالة","البسباس","بوحجار","عين العسل","بوثلجة","الشط","الزيتونة","بن مهيدي","السوارخ","رمل السوق","عين الكرمة","عصفور","شبيطة مختار","حمام بني صالح","الطارف"];
+COMMUNES["37"]=["تندوف","أم العسل","تندوف"];
+COMMUNES["38"]=["تيسمسيلت","ثنية الحد","برج بونعامة","خميستي","لرجام","أولاد بسام","سيدي عابد","سيدي سليمان","العيون","بوقايد","برج الأمير عبد القادر","عماري","المعاصم","اليوسفية","تيسمسيلت"];
+COMMUNES["39"]=["الوادي","قمار","الرباح","المقرن","البياضة","حاسي خليفة","تغزوت","ورماس","دبيلة","النخلة","الطالب العربي","كوينين","سيدي عون","المغير","جامعة","الوادي"];
+COMMUNES["40"]=["خنشلة","ششار","عين الطويلة","بابار","قايس","أولاد رشاش","المحمل","تاوزيانت","بوحمامة","يابوس","خيران","الرميلة","الولجة","جلال","أولاد رشاش","خنشلة"];
+COMMUNES["41"]=["سوق أهراس","سدراتة","تاورة","الحدادة","الزعرورية","المراهنة","الخضارة","أولاد إدريس","بئر بوحوش","وادي الكبريت","سوق أهراس","مداوروش","عين الزانة","المشروحة","خميسة","ترقالت","سوق أهراس"];
+COMMUNES["42"]=["تيبازة","شرشال","حجوط","بوسماعيل","قوراية","سيدي غيلاس","سيدي راشد","فوكة","أحمر العين","بورقيقة","مناصر","عين تاقورايت","سيدي عمر","أغبال","الداموس","مسلمون","مراد","حطاطبة","تيبازة","شرشال"];
+COMMUNES["43"]=["ميلة","شلغوم العيد","فرجيوة","تاجنانت","القرارم قوقة","وادي النجاء","التلاغمة","عين البيضاء أحريش","سيدي مروان","عين التين","بوحاتم","عين الملوك","زغاية","أولاد خلوف","الشيقارة","رجاص","ميلة","شلغوم العيد"];
+COMMUNES["44"]=["عين الدفلى","مليانة","خميس مليانة","العبادية","الروينة","زدين","جندل","بئر ولد خليفة","بوراشد","عين الدفلى","العامرة","المخاطرية","عين بويحيى","عين الأشياخ","عين السلطان","عين الدفلى"];
+COMMUNES["45"]=["النعامة","مشرية","عين الصفراء","تيوت","عسلة","عين بن خليل","مكمن بن عمار","البيوض","عين الصفراء","النعامة"];
+  COMMUNES["46"]=["عين تموشنت","حمام بوحجر","بني صاف","عين الكيحل","العامرية","عين الطلبة","وادي الصباح"];
+COMMUNES["47"]=["غرداية","متليلي","بريان","القرارة","زلفانة","العطف","بونورة","ضاية بن ضحوة"];
+COMMUNES["48"]=["غليزان","وادي رهيو","المطمر","مازونة","زمورة","منداس","سيدي امحمد بن عودة","يلل","جديوية","الحمادنة"];
+COMMUNES["49"]=["تيميمون","أولاد سعيد","تنركوك","أوقروت","شروين"];
+COMMUNES["50"]=["برج باجي مختار","تيماوين"];
+COMMUNES["51"]=["أولاد جلال","سيدي خالد","الدوسن","الشعيبة","رأس الميعاد"];
+COMMUNES["52"]=["بني عباس","كرزاز","تامترت","إقلي","الواتة"];
+COMMUNES["53"]=["عين صالح","فقارة الزوى"];
+COMMUNES["54"]=["عين قزام","تين زاواتين"];
+COMMUNES["55"]=["تقرت","الطيبات","المقارين","الحجيرة","العالية","تماسين","بلدة عمر","سيدي سليمان"];
+COMMUNES["56"]=["جانت","برج الحواس"];
+COMMUNES["57"]=["المغير","جامعة","سيدي عمران","سيدي خليل"];
+COMMUNES["58"]=["المنيعة","حاسي القارة","حاسي الفحل"];
+  function communeCoords(w,com){
+var code=w.split(" - ")[0];
+var base=wilayaCoords[code]||[36.18,5.41];
+if(!com)return base;
+var h=0;for(var i=0;i<com.length;i++){h=(h*31+com.charCodeAt(i))%1000;}
+var dx=((h%13)-6)*0.04;
+var dy=((Math.floor(h/13)%13)-6)*0.04;
+return [base[0]+dx,base[1]+dy];
+}
+function getDriverLocation2(){var w=document.getElementById("wilaya").value;if(!w){document.getElementById("msg").innerText="خير ولايتك أولا!";return;}var p=parseMapsLink(document.getElementById("mapsLink").value.trim());var com=document.getElementById("commune").value;driverLocText=w+(com?" - "+com:"");if(p){driverLat=p[0];driverLng=p[1];driverLocText+=" - من جوجل مابس ✅ دقيقة!";}else{var c=communeCoords(w,com);driverLat=c[0];driverLng=c[1];driverLocText+=" - من البلدية ✅";}var el=document.getElementById("driverLoc");el.style.display="block";el.innerText="✅ تم! "+driverLocText;document.getElementById("msg").innerText="✅ تم شد بلاصتك! "+driverLocText;}
+function findNearest2(){var f=document.getElementById("filterWilaya").value;travelerWilaya=f;if(!f){alert("خير ولايتك أولا!");return;}var p=parseMapsLink(document.getElementById("travelerMapsLink").value.trim());var com=document.getElementById("travelerCommune").value;if(p){travelerLat=p[0];travelerLng=p[1];var el=document.getElementById("travelerLoc");el.style.display="block";el.innerText="✅ تم! بلاصتك من جوجل مابس - دقيقة!";document.getElementById("filterWilaya").value="ALL";renderDrivers();return;}if(f&&f!="ALL"){var c=communeCoords(f,com);travelerLat=c[0];travelerLng=c[1];var el2=document.getElementById("travelerLoc");el2.style.display="block";el2.innerText="✅ تم! بلاصتك: "+f+(com?" - "+com:"")+" - من البلدية!";document.getElementById("filterWilaya").value="ALL";renderDrivers();return;}document.getElementById("filterWilaya").value="ALL";renderDrivers();}
+getDriverLocation=getDriverLocation2;
+findNearest=findNearest2;setTimeout(function(){
+var btns=document.querySelectorAll("button");
+var seen=0;
+btns.forEach(function(b){
+var t=b.innerText||"";
+if(t.includes("اطلب نقل")||t.includes("تسجيل ناقل")){
+// نخليو غير الزر الكبير تاع التسجيل اللي لتحت، ونحذفو الصغار تاع الفوق
+if(b.offsetWidth<220){
+b.style.display="none";
+}
+}
+});
+},500);setTimeout(function(){
+document.querySelectorAll("button").forEach(function(b){
+if(b.innerText.includes("شد بلاصتي") && b.innerText.includes("كيف الناقل")){
+b.innerText="🔍 إبحث عن الناقل";
+}
+if(b.innerText.includes("تسجيل ناقل") || b.innerText.includes("كمل - تسجيل")){
+b.innerText="✅ سجل كـ ناقل";
+}
+});
+},600);setTimeout(function(){
+document.querySelectorAll("button").forEach(function(b){
+if(b.innerText.includes("شد بلاصتي من ولايتي")){
+b.style.display="none";
+}
+});
+},500);
+
+var _regCheck = register;
+register = function(){
+var w=document.getElementById("wilaya").value;
+var com=document.getElementById("commune").value;
+if(!w){alert("⚠️ خير الولاية قبل التسجيل!");return;}
+if(!com){alert("⚠️ خير البلدية قبل التسجيل! البلدية إجبارية باش نعرفو بلاصتك ونحسبو المسافة!");return;}
+// اذا ماضغطش شد بلاصتي، نجيبو بلاصتو من البلدية وحدنا
+var c=communeCoords(w,com);
+driverLat=c[0]; driverLng=c[1];
+driverLocText=w+(com?" - "+com:"");
+_regCheck();
+};/* ===== Coursa DZ: لوحة المدير وإدارة حساب الناقل ===== */
+var currentManageIndex = -1;
+
+function callCarrier(phone){
+  var idx=users.findIndex(function(u){return String(u.phone)===String(phone);});
+  if(idx>=0){
+    users[idx].calls=(Number(users[idx].calls)||0)+1;
+    users[idx].callLog=Array.isArray(users[idx].callLog)?users[idx].callLog:[];
+    users[idx].callLog.push(Date.now());
+    save();
+  }
+  window.location.href="tel:"+phone;
+}
+function findMyCarrier(){
+  var phone=document.getElementById("managePhone").value.trim();
+  var idx=users.findIndex(function(u){return String(u.phone).trim()===phone;});
+  var msg=document.getElementById("manageMsg");
+  if(!phone){msg.innerText="أدخل رقم الهاتف أولاً.";return;}
+  if(idx<0){currentManageIndex=-1;document.getElementById("manageForm").style.display="none";msg.innerText="لم نعثر على حساب بهذا الرقم على هذا الجهاز.";return;}
+  currentManageIndex=idx;var u=users[idx];
+  document.getElementById("editCarrierName").value=u.name||"";
+  document.getElementById("editCarrierPhone").value=u.phone||"";
+  document.getElementById("editCarrierType").value=u.type||"سائق";
+  document.getElementById("editCarrierWilaya").value=u.wilaya||"";
+  document.getElementById("editCarrierLoc").value=u.loc||"";
+  document.getElementById("editWorkTime").value=u.workTime||"day";
+  document.querySelectorAll('input[name="editWorkDay"]').forEach(function(c){c.checked=Array.isArray(u.workDays)?u.workDays.map(Number).indexOf(Number(c.value))!==-1:false;});
+  document.getElementById("manageForm").style.display="block";
+  updateCarrierSubscriptionUI(u);
+  msg.innerText="تم العثور على الحساب. "+carrierSubscriptionLabel(u)+". عدّل البيانات ثم احفظ.";
+}
+function updateCarrierSubscriptionUI(u){
+  var active=carrierSubscriptionActive(u);
+  document.getElementById("carrierSubscriptionText").innerText=carrierSubscriptionLabel(u);
+  var btn=document.getElementById("carrierRenewRequestBtn");
+  var note=document.getElementById("carrierRenewRequestText");
+  if(u.renewalRequestedAt){
+    btn.disabled=true;btn.style.opacity=".55";
+    btn.innerText="⏳ تم إرسال طلب التجديد";
+    note.innerText="طلبك في انتظار تأكيد المدير.";
+  }else{
+    btn.disabled=false;btn.style.opacity="1";
+    btn.innerText=active?"💳 طلب الاشتراك / التجديد":"💳 تجديد الاشتراك الآن";
+    note.innerText=active?"يمكنك إرسال طلب الاشتراك للمدير.":"حسابك مخفي عن الزبائن حتى تأكيد التجديد.";
+  }
+}
+function requestCarrierRenewal(){
+  if(currentManageIndex<0||!users[currentManageIndex])return;
+  var u=users[currentManageIndex];
+  if(u.renewalRequestedAt){alert("طلب التجديد مرسل بالفعل، انتظر تأكيد المدير.");return;}
+  u.renewalRequestedAt=Date.now();save();updateCarrierSubscriptionUI(u);
+  document.getElementById("manageMsg").innerText="✅ تم إرسال طلب الاشتراك إلى المدير. سيتم تفعيل حسابك بعد تأكيد الدفع.";
+}
+function saveMyCarrier(){
+  if(currentManageIndex<0||!users[currentManageIndex])return;
+  var name=document.getElementById("editCarrierName").value.trim();
+  var phone=document.getElementById("editCarrierPhone").value.trim();
+  var wilaya=document.getElementById("editCarrierWilaya").value.trim();
+  var days=Array.from(document.querySelectorAll('input[name="editWorkDay"]:checked')).map(function(c){return Number(c.value);});
+  if(!name||!phone||!wilaya){alert("يرجى ملء الاسم والهاتف والولاية.");return;}
+  if(!days.length){alert("اختر يوم عمل واحداً على الأقل.");return;}
+  if(users.some(function(u,i){return i!==currentManageIndex&&String(u.phone)===phone;})){alert("رقم الهاتف مستعمل في حساب آخر.");return;}
+  var u=users[currentManageIndex];u.name=name;u.phone=phone;u.type=document.getElementById("editCarrierType").value;
+  u.wilaya=wilaya;u.loc=document.getElementById("editCarrierLoc").value.trim();
+  u.workTime=document.getElementById("editWorkTime").value;u.workDays=days;
+  save();document.getElementById("managePhone").value=phone;
+  document.getElementById("manageMsg").innerText="✅ تم حفظ تعديلات حسابك.";renderDrivers();
+}
+function withdrawMyCarrier(){
+  if(currentManageIndex<0||!users[currentManageIndex])return;
+  var u=users[currentManageIndex];
+  if(!confirm("هل تريد الانسحاب وحذف حساب الناقل "+u.name+"؟ لا يمكن التراجع عن هذا الإجراء."))return;
+  users.splice(currentManageIndex,1);currentManageIndex=-1;save();
+  document.getElementById("manageForm").style.display="none";document.getElementById("manageMsg").innerText="تم حذف حسابك والانسحاب من المنصة.";
+  document.getElementById("managePhone").value="";renderDrivers();
+}
+function adminStats(){
+  var now=new Date(),dayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(),monthStart=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+  var total=0,today=0,month=0;
+  users.forEach(function(u){var log=Array.isArray(u.callLog)?u.callLog:[];total+=Number(u.calls)||log.length;log.forEach(function(t){if(t>=dayStart)today++;if(t>=monthStart)month++;});});
+  return {total:users.length,available:users.filter(function(u){return u.active!==false&&carrierSubscriptionActive(u)&&isDriverAvailable(u);}).length,calls:total,today:today,month:month};
+}
+function escapeAdmin(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function renderAdminPanel(){
+  var st=adminStats(),dashboard=document.getElementById("dashboard"),stats=document.getElementById("adminStats");
+  if(!stats){stats=document.createElement("div");stats.id="adminStats";dashboard.insertBefore(stats,document.getElementById("allUsers"));}
+  stats.innerHTML='<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0;text-align:center">'+
+  '<div class="userCard"><b>'+st.total+'</b><br>إجمالي الناقلين</div><div class="userCard"><b>'+st.available+'</b><br>متاحون الآن</div>'+ 
+  '<div class="userCard"><b>'+st.calls+'</b><br>إجمالي ضغطات الاتصال</div><div class="userCard"><b>'+st.today+'</b><br>اتصالات اليوم</div>'+ 
+  '<div class="userCard"><b>'+st.month+'</b><br>اتصالات هذا الشهر</div><div class="userCard"><b>'+msgs.length+'</b><br>الرسائل</div></div>'+ 
+  '<input id="adminSearch" placeholder="🔍 بحث بالاسم أو الهاتف أو الولاية..." oninput="renderAdminList()" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:10px">';
+  renderAdminList();renderAdminMessages();
+}
+function renderAdminList(){
+  var box=document.getElementById("allUsers");if(!box)return;
+  var q=((document.getElementById("adminSearch")||{}).value||"").toLowerCase().trim();
+  var rows=users.map(function(u,i){return {u:u,i:i};}).filter(function(x){var u=x.u;return !q||[u.name,u.phone,u.wilaya,u.loc,u.type].join(" ").toLowerCase().includes(q);});
+  rows.sort(function(a,b){return (Number(b.u.calls)||0)-(Number(a.u.calls)||0);});
+  var table='<div style="overflow-x:auto;background:#fff;border-radius:12px;margin-top:10px"><table style="width:100%;border-collapse:collapse;min-width:520px;text-align:center;color:#111"><thead><tr style="background:#f5b800"><th style="padding:10px;border:1px solid #eee">الناقل</th><th style="padding:10px;border:1px solid #eee">النوع</th><th style="padding:10px;border:1px solid #eee">الولاية</th><th style="padding:10px;border:1px solid #eee">عدد المكالمات</th><th style="padding:10px;border:1px solid #eee">الاشتراك</th><th style="padding:10px;border:1px solid #eee">طلب التجديد</th><th style="padding:10px;border:1px solid #eee">الحالة</th><th style="padding:10px;border:1px solid #eee">إدارة</th></tr></thead><tbody>';
+  rows.forEach(function(x){
+    var u=x.u,i=x.i;
+    table+='<tr style="background:#fff"><td style="padding:9px;border:1px solid #eee">'+escapeAdmin(u.name||"")+'<br><small>'+escapeAdmin(u.phone||"")+'</small></td>'+
+    '<td style="padding:9px;border:1px solid #eee">'+escapeAdmin(carrierServiceLabel(u.type))+'</td>'+
+    '<td style="padding:9px;border:1px solid #eee">'+escapeAdmin(u.wilaya||"")+'</td>'+
+    '<td style="padding:9px;border:1px solid #eee;font-weight:900;font-size:18px">'+(Number(u.calls)||0)+'</td>'+
+    '<td style="padding:9px;border:1px solid #eee">'+escapeAdmin(carrierSubscriptionLabel(u))+'</td>'+
+    '<td style="padding:9px;border:1px solid #eee">'+(u.renewalRequestedAt?'⏳ طلب جديد':'—')+'</td>'+
+    '<td style="padding:9px;border:1px solid #eee">'+(u.active===false?"⛔ معطّل":"✅ نشط")+'</td>'+
+    '<td style="padding:9px;border:1px solid #eee;white-space:nowrap"><button onclick="adminRenewCarrier('+i+')" style="background:#16a34a;color:#fff;border:0;padding:7px;border-radius:7px;margin:2px">تجديد 30 يوماً</button> <button onclick="adminToggleCarrier('+i+')" style="background:#d99b00;color:#111;border:0;padding:7px;border-radius:7px;margin:2px">'+(u.active===false?"تفعيل":"تعطيل")+'</button> <button onclick="adminDeleteCarrier('+i+')" style="background:#ef4444;color:#fff;border:0;padding:7px;border-radius:7px;margin:2px">حذف</button></td></tr>';
+  });
+  table+='</tbody></table></div>';
+  box.innerHTML='<h3>🚚 جدول الناقلين وعدد المكالمات</h3>'+table+(rows.length?'':'<p style="padding:12px;color:#555">لا يوجد ناقلون مطابقون.</p>');
+}
+function renderAdminMessages(){
+  var box=document.getElementById("adminMsgList");if(!box)return;
+  box.innerHTML=msgs.map(function(m,i){return '<div style="background:#f8fafc;padding:10px;border-radius:10px;margin:6px 0;color:#111"><b>'+escapeAdmin(m.name)+' - '+escapeAdmin(m.phone)+'</b><p>'+escapeAdmin(m.text)+'</p><button onclick="adminDeleteMessage('+i+')" style="background:#ef4444;color:#fff;border:0;padding:8px;border-radius:8px">حذف الرسالة</button></div>';}).join("")||"<p>لا توجد رسائل.</p>";
+  var c=document.getElementById("msgCount");if(c)c.innerText=msgs.length;
+}
+function adminRenewCarrier(i){
+  if(!users[i])return;
+  var base=Math.max(Date.now(),Number(users[i].paidUntil)||0);
+  users[i].paidUntil=base+CARRIER_SUB_DAYS*86400000;
+  users[i].renewalRequestedAt=0;
+  save();renderAdminPanel();renderDrivers();
+}
+function adminToggleCarrier(i){if(!users[i])return;users[i].active=users[i].active===false;save();renderAdminPanel();renderDrivers();}
+function adminDeleteCarrier(i){if(!users[i]||!confirm("حذف حساب "+users[i].name+" نهائياً؟"))return;users.splice(i,1);save();renderAdminPanel();renderDrivers();}
+function adminDeleteMessage(i){if(!msgs[i]||!confirm("حذف هذه الرسالة؟"))return;msgs.splice(i,1);save();renderAdminMessages();}
+function loginAdmin(){
+  if(document.getElementById("adminPass").value==="123005470@"){document.getElementById("loginArea").style.display="none";document.getElementById("dashboard").style.display="block";renderAdminPanel();}
+  else alert("كلمة السر غالطة!");
+}
+/* نهاية لوحة المدير وإدارة الحساب */
+</script></body></html>
